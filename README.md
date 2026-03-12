@@ -1,86 +1,77 @@
-# 🌦️ Bot de Clima no WhatsApp
+# Bot de Clima no Telegram
 
-Bot em Python que envia automaticamente a previsão do tempo todo dia no WhatsApp!
+Todo dia de manha voce recebe automaticamente a previsao do tempo da sua cidade direto no Telegram. O bot busca os dados na API do OpenWeatherMap e manda uma mensagem com temperatura, umidade, vento e uma dica do dia.
 
-## 📸 Exemplo de mensagem recebida
+Esse foi meu primeiro projeto de automacao com Python.
+
+## Como funciona
+
+O script busca o clima da cidade configurada, monta uma mensagem e envia pro Telegram. Um agendador garante que isso aconteca todo dia no horario que voce definir, desde que o script esteja rodando.
+
+## Exemplo de mensagem
 
 ```
-🌤️ Previsão do Tempo — São Paulo
+Previsao do Tempo - Ametista do Sul
 
-🌡️ Temperatura: 24°C
-🔼 Máx: 28°C  |  🔽 Mín: 19°C
-🤔 Sensação: 25°C
+Temperatura: 22C
+Max: 26C  |  Min: 18C
+Sensacao: 23C
 
-🌥️ Clima: Nublado com pancadas de chuva
-💧 Umidade: 75%
-💨 Vento: 18 km/h
+Clima: Nublado
+Umidade: 78%
+Vento: 14 km/h
 
-📌 Dica do dia:
-☂️ Leve guarda-chuva hoje!
-
-Bot criado com Python 🐍
+Dica do dia: Clima agradavel hoje, aproveite o dia.
 ```
 
-## 🛠️ Tecnologias usadas
+## Tecnologias
 
-- **Python 3.8+**
-- **OpenWeatherMap API** — dados do clima
-- **Twilio API** — envio de WhatsApp
-- **schedule** — agendamento automático
+- Python 3
+- OpenWeatherMap API para os dados do clima
+- Telegram Bot API para o envio das mensagens
+- schedule para o agendamento diario
+- python-dotenv para gerenciar as credenciais
 
-## 🚀 Como rodar o projeto
+## Como rodar
 
-### 1. Clone o repositório
+Clone o repositorio e instale as dependencias:
+
 ```bash
-git clone https://github.com/seu-usuario/bot-clima-whatsapp
-cd bot-clima-whatsapp
+pip install requests schedule python-dotenv
 ```
 
-### 2. Instale as dependências
+Renomeie o arquivo `.env.example` para `.env` e preencha com suas chaves:
+
+```
+OPENWEATHER_API_KEY=sua_chave
+CIDADE=sua cidade
+TELEGRAM_TOKEN=token do seu bot
+TELEGRAM_CHAT_ID=seu id
+```
+
+Para pegar o token, crie um bot no Telegram pelo @BotFather. Para pegar o chat ID, mande uma mensagem pro seu bot e acesse:
+
+```
+https://api.telegram.org/botSEU_TOKEN/getUpdates
+```
+
+Depois so rodar:
+
 ```bash
-pip install requests twilio schedule python-dotenv
+py main.py
 ```
 
-### 3. Configure as credenciais
+Para testar sem esperar o horario agendado, descomente a linha `executar_bot()` no final do `main.py`.
 
-Copie o arquivo de exemplo e preencha com suas chaves:
-```bash
-cp .env.example .env
-```
-
-**Onde conseguir as chaves:**
-- **OpenWeatherMap:** https://openweathermap.org/api (gratuito)
-- **Twilio:** https://www.twilio.com/ (sandbox gratuito)
-
-### 4. Configure o Sandbox do Twilio
-
-1. Acesse o console da Twilio
-2. Vá em **Messaging > Try it out > Send a WhatsApp message**
-3. Envie a mensagem de ativação do sandbox para o número indicado
-4. Pronto! Seu número está conectado
-
-### 5. Rode o bot
-```bash
-python main.py
-```
-
-Para testar imediatamente (sem esperar as 7h), descomente a linha `executar_bot()` no `main.py`.
-
-## 📁 Estrutura do projeto
+## Estrutura
 
 ```
 bot-clima-whatsapp/
-├── main.py          # Arquivo principal + agendamento
-├── clima.py         # Busca dados da API do clima
-├── notificacao.py   # Envia mensagem no WhatsApp
-├── .env             # Suas credenciais (NÃO suba no GitHub!)
-├── .env.example     # Modelo do .env
+├── main.py          # junta tudo e agenda o envio
+├── clima.py         # busca os dados na API
+├── notificacao.py   # monta e envia a mensagem
+├── .env.example     # modelo das variaveis de ambiente
 └── README.md
 ```
 
-## ⚠️ Importante
-
-Nunca suba o arquivo `.env` para o GitHub! Adicione-o ao `.gitignore`:
-```
-.env
-```
+O arquivo `.env` com as chaves reais nao esta no repositorio por seguranca.
