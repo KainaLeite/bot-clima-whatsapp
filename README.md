@@ -1,5 +1,5 @@
-# Bot de Clima no Telegram
-
+# Bot de Clima no Telegram      
+ 
 Todo dia de manha voce recebe automaticamente a previsao do tempo da sua cidade direto no Telegram. O bot busca os dados na API do OpenWeatherMap e manda uma mensagem com temperatura, umidade, vento e uma dica do dia.
 
 Esse foi meu primeiro projeto de automacao com Python.
